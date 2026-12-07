@@ -29,6 +29,18 @@ final class ConverterTest extends TestCase
         $this->assertSame('', Converter::quoteOptions(''));
     }
 
+    public function test_an_extra_option_never_runs_as_a_command(): void
+    {
+        $source = $this->file('a.txt', "x\n");
+        $marker = $this->workDir.'/injected';
+        $target = $this->workDir.'/out.txt';
+
+        $this->converter()->convert($this->option('printf', "{binary} '[%s]' {options} > {target}", ['options' => "-ss 12;touch {$marker}"]), $source, $target);
+
+        $this->assertFileDoesNotExist($marker);
+        $this->assertSame("[-ss][12;touch][{$marker}]", file_get_contents($target));
+    }
+
     public function test_the_command_quotes_every_path(): void
     {
         $source = $this->file("it's; \$(id).txt", "x\n");
