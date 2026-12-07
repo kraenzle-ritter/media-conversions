@@ -4,6 +4,8 @@ All notable changes to this package are documented here. The format follows [Kee
 
 ## [Unreleased]
 
+## [0.1.1] - 2026-12-07
+
 ### Fixed
 - On PHP 8.2 the mode of a derivative read right after a conversion was the one before `chmod()` (stat cache).
 
