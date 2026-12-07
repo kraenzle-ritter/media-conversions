@@ -4,6 +4,9 @@ All notable changes to this package are documented here. The format follows [Kee
 
 ## [Unreleased]
 
+### Changed
+- README: badges for CI, version, downloads, license and PHP.
+
 ## [0.1.0] - 2026-12-07
 
 ### Added

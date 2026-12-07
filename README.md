@@ -1,5 +1,11 @@
 # kraenzle-ritter/media-conversions
 
+[![CI](https://github.com/kraenzle-ritter/media-conversions/actions/workflows/ci.yml/badge.svg)](https://github.com/kraenzle-ritter/media-conversions/actions/workflows/ci.yml)
+[![Latest Version](https://img.shields.io/packagist/v/kraenzle-ritter/media-conversions)](https://packagist.org/packages/kraenzle-ritter/media-conversions)
+[![Downloads](https://img.shields.io/packagist/dt/kraenzle-ritter/media-conversions)](https://packagist.org/packages/kraenzle-ritter/media-conversions)
+[![License](https://img.shields.io/github/license/kraenzle-ritter/media-conversions)](LICENSE)
+[![PHP Version](https://img.shields.io/badge/PHP-8.2%2B-blue)](https://www.php.net/)
+
 Access copies and thumbnails of archival masters: one table of conversions by format group, run with a timeout, the master read only, the result checked before it replaces the earlier one. Used by Anton and Lotte (Kraenzle & Ritter), which kept a copy each before (archive-service D12). Format validation and characteristics come from [kraenzle-ritter/format-validation](https://github.com/kraenzle-ritter/format-validation).
 
 | Group | web | thumb, poster |
