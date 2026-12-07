@@ -4,6 +4,9 @@ All notable changes to this package are documented here. The format follows [Kee
 
 ## [Unreleased]
 
+### Fixed
+- On PHP 8.2 the mode of a derivative read right after a conversion was the one before `chmod()` (stat cache).
+
 ### Changed
 - README: badges for CI, version, downloads, license and PHP.
 

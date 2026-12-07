@@ -218,6 +218,8 @@ final class Converter
         }
 
         @chmod($target, $this->fileMode);
+        // PHP 8.2 keeps the size and mode read above in its stat cache.
+        clearstatcache(true, $target);
         if (is_file($target.'.bak')) {
             @unlink($target.'.bak');
         }
