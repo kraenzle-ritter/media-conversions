@@ -51,7 +51,7 @@ final class DefaultConversionsTest extends TestCase
     public function test_plain_text_in_windows_1252_becomes_utf_8(): void
     {
         $this->requireTool('iconv');
-        if (! str_contains((string) shell_exec('iconv --version 2>&1'), 'GNU') && ! str_contains((string) shell_exec('iconv --version 2>&1'), 'glibc')) {
+        if (preg_match('/gnu|glibc/i', (string) shell_exec('iconv --version 2>&1')) !== 1) {
             $this->markTestIncomplete('the table writes with GNU iconv\'s -o');
         }
         $source = $this->file('a.txt', "Gr\xFC\xDFe\n");
