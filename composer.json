@@ -1,0 +1,37 @@
+{
+  "name": "kraenzle-ritter/media-conversions",
+  "description": "Access copies and thumbnails of archival masters for digital preservation: one table of conversions by format group (ImageMagick, Ghostscript, LibreOffice, pdftoppm, ffmpeg, iconv), run with a timeout, the master read only, the result checked before it replaces the earlier one.",
+  "type": "library",
+  "license": "MIT",
+  "keywords": ["archives", "digital-preservation", "derivatives", "access-copy", "thumbnail", "imagemagick", "ffmpeg", "libreoffice", "ghostscript"],
+  "authors": [
+    { "name": "Kraenzle & Ritter", "email": "info@k-r.ch" }
+  ],
+  "require": {
+    "php": "^8.2",
+    "kraenzle-ritter/format-validation": "^0.1",
+    "symfony/process": "^7.0|^8.0"
+  },
+  "require-dev": {
+    "phpunit/phpunit": "^11.0|^12.0",
+    "phpstan/phpstan": "^2.0",
+    "laravel/pint": "^1.0"
+  },
+  "autoload": {
+    "psr-4": {
+      "KraenzleRitter\\MediaConversions\\": "src/"
+    }
+  },
+  "autoload-dev": {
+    "psr-4": {
+      "KraenzleRitter\\MediaConversions\\Tests\\": "tests/"
+    }
+  },
+  "scripts": {
+    "test": "phpunit",
+    "analyse": "phpstan analyse",
+    "format": "pint"
+  },
+  "minimum-stability": "stable",
+  "prefer-stable": true
+}
