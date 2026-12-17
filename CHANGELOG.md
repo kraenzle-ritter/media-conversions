@@ -4,6 +4,11 @@ All notable changes to this package are documented here. The format follows [Kee
 
 ## [Unreleased]
 
+## [0.1.2] - 2026-12-17
+
+### Fixed
+- The web version of a video failed when its height at a width of 1280 came out odd (1440x1072 gives 953): libx264 stopped with «height not divisible by 2». The height is rounded to an even number now. Such a video needs its web version made again.
+
 ## [0.1.1] - 2026-12-07
 
 ### Fixed

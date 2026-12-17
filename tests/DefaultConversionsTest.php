@@ -48,6 +48,25 @@ final class DefaultConversionsTest extends TestCase
         $this->assertSame(IMAGETYPE_JPEG, getimagesize($this->workDir.'/thumb.jpg')[2] ?? null);
     }
 
+    /**
+     * libx264 with yuv420p takes even sides only; 1440x1072 at a width of 1280
+     * is 952.9 high, which `scale=1280:-1` rounded to 953.
+     */
+    public function test_a_video_whose_scaled_height_would_be_odd_gets_a_web_version(): void
+    {
+        $this->requireTool('ffmpeg');
+        $this->requireTool('ffprobe');
+        $source = $this->workDir.'/master.mp4';
+        (new Process(['ffmpeg', '-y', '-f', 'lavfi', '-i', 'testsrc=size=1440x1072:rate=5:duration=1', '-codec:v', 'libx264', '-pix_fmt', 'yuv420p', $source]))->mustRun();
+        $target = $this->workDir.'/web.mp4';
+
+        $web = (new Converter(workDir: $this->workDir.'/work'))->make((new ConversionTable)->options('video/mp4', 'web'), $source, $target);
+
+        $this->assertTrue($web->succeeded, (string) $web->failure);
+        $size = (new Process(['ffprobe', '-v', 'error', '-select_streams', 'v:0', '-show_entries', 'stream=width,height', '-of', 'csv=p=0', $target]))->mustRun()->getOutput();
+        $this->assertSame('1280,952', trim($size));
+    }
+
     public function test_plain_text_in_windows_1252_becomes_utf_8(): void
     {
         $this->requireTool('iconv');

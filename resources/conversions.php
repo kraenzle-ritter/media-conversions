@@ -174,7 +174,9 @@ return [
                 'extension' => 'mp4',
                 'timeout' => 600,
                 'timeout_per_second' => 1,
-                'command' => '{binary} -y -i {source} -codec:v libx264 -codec:a mp3 -pix_fmt yuv420p -crf 28 -vf scale=1280:-1 -movflags +faststart -preset medium -threads 4 {target}',
+                // -2 and not -1: libx264 with yuv420p takes an even height
+                // only.
+                'command' => '{binary} -y -i {source} -codec:v libx264 -codec:a mp3 -pix_fmt yuv420p -crf 28 -vf scale=1280:-2 -movflags +faststart -preset medium -threads 4 {target}',
             ],
         ],
         'poster' => [
